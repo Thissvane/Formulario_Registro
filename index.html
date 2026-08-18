@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Registro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card">
+    <header class="card__header">
+      <span class="card__eyebrow">Registro de datos</span>
+      <h1 class="card__title">Formulario de inscripción</h1>
+      <p class="card__subtitle">Completa tus datos personales y de contacto. Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+    </header>
+
+    <form action="#" method="post" class="form">
+
+      <fieldset class="form__group">
+        <legend>Datos personales</legend>
+
+        <div class="field">
+          <label for="nombre">Nombre <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Valentina" required>
+        </div>
+
+        <div class="field">
+          <label for="apellido">Apellido <span class="req">*</span></label>
+          <input type="text" id="apellido" name="apellido" placeholder="Ej. Gómez" required>
+        </div>
+
+        <div class="field field--half">
+          <label for="tipo-documento">Tipo de documento <span class="req">*</span></label>
+          <select id="tipo-documento" name="tipo-documento" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="cc">Cédula de ciudadanía</option>
+            <option value="ce">Cédula de extranjería</option>
+            <option value="ti">Tarjeta de identidad</option>
+            <option value="pasaporte">Pasaporte</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="field field--half">
+          <label for="dni">Número de documento <span class="req">*</span></label>
+          <input type="text" id="dni" name="dni" placeholder="Ej. 1002345678" inputmode="numeric" pattern="[0-9A-Za-z-]+" required>
+        </div>
+
+        <div class="field">
+          <label for="fecha-nacimiento">Fecha de nacimiento <span class="req">*</span></label>
+          <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__group">
+        <legend>Contacto</legend>
+
+        <div class="field field--half">
+          <label for="telefono">Número de teléfono <span class="req">*</span></label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Ej. +57 300 123 4567" pattern="[0-9+\s-]+" required>
+        </div>
+
+        <div class="field field--half">
+          <label for="email">Correo electrónico <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="nombre@correo.com" required>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__group">
+        <legend>Domicilio</legend>
+
+        <div class="field field--half">
+          <label for="pais">País de domicilio <span class="req">*</span></label>
+          <input type="text" id="pais" name="pais" placeholder="Ej. Colombia" required>
+        </div>
+
+        <div class="field field--half">
+          <label for="ciudad">Ciudad de domicilio <span class="req">*</span></label>
+          <input type="text" id="ciudad" name="ciudad" placeholder="Ej. Bogotá" required>
+        </div>
+      </fieldset>
+
+      <div class="field field--check">
+        <input type="checkbox" id="tratamiento-datos" name="tratamiento-datos" required>
+        <label for="tratamiento-datos">
+          Autorizo el tratamiento de mis datos personales conforme a la política de privacidad. <span class="req">*</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-submit">Enviar datos</button>
+
+    </form>
+  </main>
+
+</body>
+</html>

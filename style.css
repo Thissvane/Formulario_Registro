@@ -1,0 +1,260 @@
+/* ============================================
+   Tokens
+   ============================================ */
+:root {
+  --bg: #EAEEF4;
+  --card: #FFFFFF;
+  --ink: #1B2430;
+  --muted: #64707E;
+  --line: #DCE2EA;
+  --accent: #2D5F5D;
+  --accent-soft: #E3EEEC;
+  --accent-dark: #1F4644;
+  --danger: #C1543E;
+  --radius: 14px;
+  --font-display: "Fraunces", serif;
+  --font-body: "Public Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(45, 95, 93, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(45, 95, 93, 0.06), transparent 45%),
+    var(--bg);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+/* ============================================
+   Card
+   ============================================ */
+.card {
+  width: 100%;
+  max-width: 620px;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -30px rgba(27, 36, 48, 0.25);
+  padding: 44px 44px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+}
+
+.card__header {
+  margin-bottom: 32px;
+}
+
+.card__eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.card__subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.req {
+  color: var(--danger);
+}
+
+/* ============================================
+   Form layout
+   ============================================ */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form__group {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 16px;
+}
+
+.form__group legend {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  padding: 0 0 10px;
+  width: 100%;
+  border-bottom: 1px dashed var(--line);
+  margin-bottom: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 100%;
+}
+
+.field--half {
+  flex: 1 1 calc(50% - 8px);
+}
+
+.field label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field input,
+.field select {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink);
+  background: #FBFCFD;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+.field input::placeholder {
+  color: #9AA5B1;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   Checkbox / consent
+   ============================================ */
+.field--check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(45, 95, 93, 0.25);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.field--check input[type="checkbox"] {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+
+.field--check label {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ============================================
+   Submit button
+   ============================================ */
+.btn-submit {
+  align-self: flex-start;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--accent);
+  border: none;
+  border-radius: 9px;
+  padding: 13px 28px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+  background: var(--accent-dark);
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
+}
+
+.btn-submit:focus-visible,
+.field input:focus-visible,
+.field select:focus-visible,
+.field--check input:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 520px) {
+  .card {
+    padding: 32px 24px 30px;
+  }
+
+  .card__title {
+    font-size: 26px;
+  }
+
+  .field--half {
+    flex: 1 1 100%;
+  }
+
+  .btn-submit {
+    width: 100%;
+  }
+}
