@@ -75,26 +75,49 @@
 
         <div class="field field--half">
           <label for="pais">País de domicilio <span class="req">*</span></label>
-          <input type="text" id="pais" placeholder="Ej. Colombia" required>
+          <select id="pais" name="pais" required>
+            <option value="Argentina">Argentina</option>
+            <option value="Brasil">Brasil</option>
+            <option value="Chile">Chile</option>
+            <option value="Colombia" selected>Colombia</option>
+            <option value="España">España</option>
+          </select>
         </div>
 
         <div class="field field--half">
           <label for="ciudad">Ciudad de domicilio <span class="req">*</span></label>
-          <input type="text" id="ciudad" placeholder="Ej. Bogotá" required>
+          <select id="ciudad" name="ciudad" required>
+            <option value="" disabled selected>Selecciona una ciudad</option>
+            
+            <optgroup label="Argentina">
+              <option value="Buenos Aires">Buenos Aires</option>
+              <option value="Cordoba">Córdoba</option>
+              <option value="Rosario">Rosario</option>
+            </optgroup>
+            
+            <optgroup label="Brasil">
+              <option value="Brasilia">Brasilia</option>
+              <option value="Rio de Janeiro">Río de Janeiro</option>
+              <option value="Sao Paulo">São Paulo</option>
+            </optgroup>
+            
+            <optgroup label="Chile">
+              <option value="Concepcion">Concepción</option>
+              <option value="Santiago">Santiago</option>
+              <option value="Valparaiso">Valparaíso</option>
+            </optgroup>
+            
+            <optgroup label="Colombia">
+              <option value="Bogota">Bogotá</option>
+              <option value="Cali">Cali</option>
+              <option value="Medellin">Medellín</option>
+            </optgroup>
+            
+            <optgroup label="España">
+              <option value="Barcelona">Barcelona</option>
+              <option value="Madrid">Madrid</option>
+              <option value="Valencia">Valencia</option>
+            </optgroup>
+          </select>
         </div>
       </fieldset>
-
-      <div class="field field--check">
-        <input type="checkbox" id="tratamiento-datos"  required>
-        <label for="tratamiento-datos">
-          Autorizo el tratamiento de mis datos personales conforme a la política de privacidad. <span class="req">*</span>
-        </label>
-      </div>
-
-      <button type="submit" class="btn-submit">Enviar datos</button>
-
-    </form>
-  </main>
-
-</body>
-</html>
